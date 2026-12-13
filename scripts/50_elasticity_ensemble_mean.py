@@ -1,5 +1,9 @@
 """Reproduces fig:figure5-elasticity (figures/figure8_elasticity_ensemble_mean.png).
 
+The colour bins have round edges and the colour-bar ticks sit exactly on
+them (earlier versions used equal-width subdivisions of [-1, 0.75] and
+[1.25, 5], so the integer tick labels fell inside bins).
+
 Ensemble-mean (across the four models) precipitation elasticity of
 simulated runoff: the through-origin regression slope of relative runoff
 change on relative precipitation change, fitted per grid cell from
@@ -31,6 +35,11 @@ LAT_TICKS = np.arange(-60, 81, 20)
 VMIN, VMAX, VCENTER = -1, 5, 1.0
 NEUTRAL_HALF_WIDTH = 0.25
 BIN_WIDTH = 0.5
+# Round bin edges: same number of bins on each side as before (4 below the
+# neutral band, 8 above), hence the same 13 colours, but every edge is a
+# value that can be labelled exactly. The outermost bins are drawn as the
+# colour-bar triangles (values beyond them are clipped into them).
+BOUNDARIES = np.array([-1, -0.5, 0, 0.5, 0.75, 1.25, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5])
 
 
 def main():
@@ -46,8 +55,10 @@ def main():
         vals = vals[np.isfinite(vals)]
         print(f'  {MODEL_LABEL[model]} global median = {np.median(vals):.2f}')
 
-    base_cmap, _, boundaries = two_slope_discrete_cmap_with_band(
+    base_cmap, _, old_boundaries = two_slope_discrete_cmap_with_band(
         VMIN, VMAX, vcenter=VCENTER, bin_width=BIN_WIDTH, neutral_half_width=NEUTRAL_HALF_WIDTH)
+    assert len(old_boundaries) == len(BOUNDARIES)  # same bins count -> same colours
+    boundaries = BOUNDARIES
     # The field is clipped to [VMIN, VMAX] before plotting, so no values fall outside the bins.
     cmap, norm = extended_discrete_cmap(base_cmap, boundaries, extend='neither')
 
@@ -73,8 +84,14 @@ def main():
     ax.set_xlabel('')
     ax.set_ylabel('')
 
-    colorbar(fig, im, boundaries, ax=ax, fraction=0.03, pad=0.02, aspect=30, extend='both', ticks=np.arange(VMIN, VMAX + 1, 1),
-                 label=r'Precipitation elasticity of runoff, $\varepsilon$ [-]')
+    # One tick on every bin edge of the rectangular part of the colour bar
+    # (the end bins are the triangles), labelled with its exact value.
+    tick_values = boundaries[1:-1]
+    cbar = colorbar(fig, im, boundaries, ax=ax, fraction=0.03, pad=0.02, aspect=30, extend='both',
+                    ticks=tick_values, label=r'Precipitation elasticity of runoff, $\varepsilon$ [-]')
+    cbar.set_ticks(tick_values, labels=[f'{t:g}'.replace('-', '\u2212') for t in tick_values])
+    cbar.ax.tick_params(direction='out', length=3.5, width=0.8, labelsize=10)
+    cbar.ax.minorticks_off()
 
     savefig(fig, 'figure8_elasticity_ensemble_mean')
 
