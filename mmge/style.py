@@ -17,6 +17,16 @@ PALETTE_FORCINGS = ['#c99a2e', '#00a3a3', '#d6336c', '#2f6b2f']
 GRIDLINE_COLOR = '#e1e0d9'
 
 plt.rcParams.update({'xtick.direction': 'in', 'ytick.direction': 'in'})
+# Arial for all text, including mathtext symbols such as epsilon; Liberation Sans
+# (metric-compatible with Arial) is the fallback on systems without Arial.
+plt.rcParams.update({
+    'font.family': 'sans-serif',
+    'font.sans-serif': ['Arial', 'Liberation Sans', 'Helvetica', 'DejaVu Sans'],
+    'mathtext.fontset': 'custom',
+    'mathtext.rm': 'Arial',
+    'mathtext.it': 'Arial:italic',
+    'mathtext.bf': 'Arial:bold',
+})
 
 
 def sort_cdf(x):

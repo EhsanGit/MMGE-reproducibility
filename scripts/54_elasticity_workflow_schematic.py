@@ -202,7 +202,7 @@ def main():
     box(ax, col_x0, cursor - box_h - 1.2, grid_span, box_h,
         r'screen out any single pair with $|\Delta P/P| > 500\%$ or $|\Delta Q/Q| > 500\%$ '
         '(near-zero-reference artefact, not signal).\n'
-        'All 3 forcing pairs pass at this cell, for every model (✓) -- elsewhere, a cell left with '
+        'All 3 forcing pairs pass at this cell, for every model ($\\checkmark$) -- elsewhere, a cell left with '
         'fewer than 2 surviving pairs is masked out entirely.',
         facecolor='#eef7f0', edgecolor='#2f6b2f', lw=1.3, fontsize=11.7)
     cursor = cursor - box_h - 1.2 - 3.0
