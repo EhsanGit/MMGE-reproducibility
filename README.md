@@ -59,7 +59,7 @@ environment.yml      conda environment
 | `51_elasticity_regional_table.py` | Table 7: regional elasticity | `elasticity-regional.csv` |
 | `52_elasticity_boxplot_by_region.py` | Fig. 6a as submitted (stand-alone panel) | `figure8_boxplot_by_region` |
 | `53_elasticity_boxplot_by_forcing.py` | Fig. 6b as submitted (stand-alone panel) | `figure_elasticity_boxplot_by_forcing` |
-| `59_elasticity_boxplots_figure6.py` | Fig. 6 (revised): elasticity by region (a) and by region and forcing (b) | `figure6_elasticity_boxplots` |
+| `63_elasticity_boxplots_figure6.py` | Fig. 6 (revised): elasticity by region (a) and by region and forcing (b) | `figure6_elasticity_boxplots` |
 | `54_elasticity_workflow_schematic.py` | Appendix: elasticity workflow | `figure8_elasticity_workflow_schematic` |
 | `55_elasticity_by_model_appendix.py` | Appendix: elasticity by model | `figure8_elasticity_precip_runoff_combined` |
 | `56_elasticity_by_forcing_appendix.py` | Appendix: elasticity by forcing, and table | `figure8_elasticity_by_forcing`, `elasticity-by-forcing.csv` |
